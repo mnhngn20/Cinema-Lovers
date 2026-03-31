@@ -27,6 +27,10 @@ const ChangePassword = React.lazy(() => {
   return import('./components/Authentication/ChangePassword/ChangePassword');
 })
 const App = props => {
+  const [isOpen, setIsOpen] = useState(false)
+
+  useEffect(() => { setIsOpen(!isOpen) } ,[isOpen])
+  
   const { onAutoSignIn } = props;
   useState(() => {
     onAutoSignIn();
