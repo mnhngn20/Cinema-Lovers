@@ -32,6 +32,8 @@ const App = props => {
     onAutoSignIn();
   }, [onAutoSignIn]);
 
+  console.log("aaaa");
+  
   let routes = (
     <Switch>
       <Route path = '/signup' exact render={props => <SignUp {...props} />} />
