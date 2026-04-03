@@ -1,3 +1,4 @@
+alert("asdhajskdhkas")
 import React, { useState, Suspense } from 'react';
 import { Route, Switch, withRouter, Redirect } from 'react-router-dom';
 import { connect } from 'react-redux'; 
