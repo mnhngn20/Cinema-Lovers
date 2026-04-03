@@ -51,6 +51,7 @@ const Movie = ({match, watchList, isAuthenticated, onUpdateWatchList}) => {
                     runtime: convertMtoH(res.data.runtime)
             };
             setMovie(fetchedMovie);
+            setLoading(false);
         }).catch(err => {
             console.log(err);
         })
@@ -74,7 +75,6 @@ const Movie = ({match, watchList, isAuthenticated, onUpdateWatchList}) => {
                     fetchedMovies.push(fetchedMovie);
                 }
                 setList(<ListMovie quantity={20} list={fetchedMovies} title="YOU MIGHT ALSO LIKE"/>)
-                setLoading(false);
             }
         ).catch(err => console.log(err))
     }, [movieId]);

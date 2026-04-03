@@ -27,10 +27,10 @@ const ChangePassword = React.lazy(() => {
   return import('./components/Authentication/ChangePassword/ChangePassword');
 })
 const App = props => {
-  const { onAutoSignIn } = props;
+  const { onAutoSignIn, isAuthenticated } = props;
   useState(() => {
     onAutoSignIn();
-  }, [onAutoSignIn]);
+  }, [onAutoSignIn, isAuthenticated]);
 
   let routes = (
     <Switch>

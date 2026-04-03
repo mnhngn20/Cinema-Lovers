@@ -16,13 +16,11 @@ const SearchDropDownItems = ({onSearching, query, isLoading, searchData, onSearc
     const container = useRef();
  
     const loadNewData = () => {
-        if(container.current.scrollTop + container.current.clientHeight === container.current.scrollHeight){
-            if(page < numberOfPage){
-                let newPage = page;
-                newPage++;
-                onSearchMore(newPage, 'movie' ,query);
-                setPage(newPage)
-            }
+        if(page < numberOfPage){
+            let newPage = page;
+            newPage++;
+            onSearchMore(newPage, 'movie' ,query);
+            setPage(newPage)
         }
     }
 
@@ -40,7 +38,7 @@ const SearchDropDownItems = ({onSearching, query, isLoading, searchData, onSearc
         })
     }
     return (
-        <div className={classes.SearchDropDownItems} ref={container} onScroll={loadNewData}>
+        <div className={classes.SearchDropDownItems} ref={container} onClick={loadNewData}>
             {searchItems}
             {searchData.length > 0 
                 ? totalResults === searchData.length 
