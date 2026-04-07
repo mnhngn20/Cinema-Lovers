@@ -13,7 +13,7 @@ const WatchListItems = ({watchList, clicked, userData}) => {
 
     const watchlist = watchList.map(movie => {
         if(select === 1){
-            if(movie.watched === 'yes'){
+            if(movie.watched === 'no'){
                 return (
                     <MoviesItem
                         setCountMovie = {setCountMovie}
@@ -26,7 +26,7 @@ const WatchListItems = ({watchList, clicked, userData}) => {
                 )
             }
         } else if(select === 2){
-            if(movie.watched === 'no'){
+            if(movie.watched === 'yes'){
                 return (
                     <MoviesItem
                         setCountMovie = {setCountMovie}

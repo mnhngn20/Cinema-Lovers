@@ -72,6 +72,8 @@ export const auth = (username, password, isSignUp, userData) => {
             if(userData){
                 database.ref("UserData/"+ res.data.localId + "/Info").set(userData);
                 dispatch(authSuccess(res.data.idToken, res.data.localId, res.data.refreshToken, isSignUp));
+                dispatch(fetchWatchList());
+                dispatch(fetchUserProfile());
             }
         })
         .catch(err => {
