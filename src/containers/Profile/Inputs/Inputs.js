@@ -19,6 +19,7 @@ const Inputs = ({watchlist,img , setAvatar, userData, onFetchProfile, onUpdateUs
         value: isLoading ? 'Loading...' : userData.firstName, 
         isValid: true, 
         touched: false,
+        labelBlue: true,
         rules: {
             required: true,
             minLength: 0
@@ -28,6 +29,7 @@ const Inputs = ({watchlist,img , setAvatar, userData, onFetchProfile, onUpdateUs
         value: isLoading ? 'Loading...' : userData.lastName, 
         isValid: true, 
         touched: false,
+        labelBlue: true,
         rules: {
             required: true,
             minLength: 0
@@ -51,7 +53,7 @@ const Inputs = ({watchlist,img , setAvatar, userData, onFetchProfile, onUpdateUs
     })
     useEffect(()=>{
         if(!userData) onFetchProfile();
-    })
+    }, [userData, onFetchProfile])
   
     useEffect(() => {
         if(userData){
@@ -185,7 +187,7 @@ const Inputs = ({watchlist,img , setAvatar, userData, onFetchProfile, onUpdateUs
                         <Link className={classes.GotoWL} to='/watchlist'>{"Go to WatchList"}</Link>
                     </div>
             </form>
-            {watchlist.length !== 0 ? <div className={classes.Favorites}>
+            {watchlist && watchlist.length !== 0 ? <div className={classes.Favorites}>
                 <Favorites quantity={10} list={watchlist} title="Favorites"/>
             </div> : null}
         </div>

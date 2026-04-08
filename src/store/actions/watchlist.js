@@ -25,7 +25,7 @@ export const fetchWatchList = () => {
     return dispatch => {
         dispatch(fetchWLStart());
         let watchList = [];
-        database.ref("UserData/"+localStorage.getItem("userId") + "/WatchList/").get().then(snapshot => {
+        database.ref("UserData/"+localStorage.getItem("userId") + "/WatchList/").on('value', snapshot => {
             for(let movieId in snapshot.val()){
                 const movie = snapshot.val()[movieId]
                 watchList.push(movie)

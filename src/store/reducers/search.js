@@ -25,7 +25,7 @@ const searchSuccess = (state, action) => {
     return updateObject(state, {
         loading: false,
         error: false,
-        data: action.data
+        data: state.data.concat(action.data)
     })
 }
 

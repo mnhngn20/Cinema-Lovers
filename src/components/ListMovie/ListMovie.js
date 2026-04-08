@@ -15,8 +15,7 @@ const options = {
     perPage: 3
 };
 const ListMovie = ({list, title, quantity}) => {
-    let clone = [...list];
-    const favorites= clone.splice(0, clone.length < quantity ? clone.length + 1 : quantity).map(movie => {
+    const favorites= list.splice(0, quantity).map(movie => {
         return (
             <SplideSlide key={movie.id}>
                 <Item 

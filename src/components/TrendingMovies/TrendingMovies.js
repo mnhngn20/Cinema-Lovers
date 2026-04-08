@@ -27,7 +27,10 @@ const TrendingMovies = ({isError, fetchedTrendingMovies, onFetchTrendingMovies, 
     const [trendingMovies, setTrendingMovies] = useState();
 
     useEffect(()=>{
-        onFetchTrendingMovies();
+        const interval = setInterval(() => {
+            onFetchTrendingMovies();
+        }, 5000);
+        return () => clearInterval(interval);
     },[onFetchTrendingMovies])
 
     useEffect(()=>{
