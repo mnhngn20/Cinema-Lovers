@@ -48,13 +48,8 @@ const ChangePassword = ({history, error, onChangePass}) => {
 
     const submitHandler = event => {
         event.preventDefault();
-        if(password.value !== confirmPassword.value){
-            setErr("Password doesn't match")
-            setShowError(true);
-        } else {
-            onChangePass(password.value);
-            setShowModal(true);
-        }
+        onChangePass(password.value);
+        setShowModal(true);
     }   
 
     const onChangeHandler = (event, typeInput, setInput) => {
