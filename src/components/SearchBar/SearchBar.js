@@ -11,14 +11,12 @@ const SearchBar = props => {
 
     useEffect(()=>{
         const timer = setTimeout(()=>{
-            if(searchInput === inputRef.current.value){
-                setQuery(inputRef.current.value);
-            }
+            setQuery(searchInput);
         }, 500);   
         return ()=>{
             clearTimeout(timer);
         }
-    }, [inputRef, searchInput]);
+    }, [searchInput]);
     
     const inputChangeHandler = event => {
         const newInput = event.target.value;

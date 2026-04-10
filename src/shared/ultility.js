@@ -15,17 +15,6 @@ export const checkValidity = (value, rules) => {
     if(rules.minLength){
         isValid = value.length >= rules.minLength && isValid;
     }
-    if(rules.maxLength){
-        isValid = value.length <= rules.maxLength && isValid;
-    }
-    if(rules.isEmail){
-        const pattern = /[^@ \t\r\n]+@[^@ \t\r\n]+\.[^@ \t\r\n]+/
-        isValid = pattern.test(value) && isValid;
-    }
-    if(rules.isNumberic){
-        const pattern = /^\d+$/;
-        isValid = pattern.test(value) && isValid;
-    }
     return isValid; 
 }
 
@@ -33,6 +22,7 @@ export const checkIsInWatchList = (movieId, watchList) => {
     let isIn = false;
     for(let key in watchList){
         if (movieId === watchList[key].id) isIn=true;
+        if (watchList[key].watched === 'yes') isIn = false;
     }
     return isIn;
 }
@@ -104,16 +94,15 @@ export const getGenre = code => {
     return genre;
 }
 export const addToWatchList = (watchList, updateWatchList ,movie, setIsInWatchList) => {
-    if(movie){
-        const newMovie = {
-            ...movie, 
-            watched: 'no'
-        }
-        watchList.push(newMovie);
-        updateWatchList(watchList);
-        database.ref("UserData/"+ localStorage.getItem("userId") + "/WatchList/" + movie.id).set(newMovie);
-        setIsInWatchList(true);
+    const newMovie = {
+        ...movie, 
+        watched: 'no'
     }
+    watchList.push(newMovie);
+    updateWatchList(watchList);
+    database.ref("UserData/"+ localStorage.getItem("userId") + "/WatchList/" + movie.id).set(newMovie);
+    setIsInWatchList(true);
+    return true;
 }
 
 export const removeFromWatchList = (watchList, updateWatchList, movieId, setIsInWatchList) => {
@@ -126,7 +115,7 @@ export const removeFromWatchList = (watchList, updateWatchList, movieId, setIsIn
     }
     watchList.splice(position, 1);
     updateWatchList(watchList);
-    database.ref("UserData/"+ localStorage.getItem("userId") + "/WatchList/" + movieId).remove()
+    database.ref("UserData/"+ localStorage.getItem("userId") + "/WatchList/" + watchList[position]?.id || movieId).remove()
     setIsInWatchList(false);
 }
 
